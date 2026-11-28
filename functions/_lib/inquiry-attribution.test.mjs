@@ -97,6 +97,23 @@ test('only approved upstream labels travel to an employer link', () => {
   assert.equal(link.href,'https://apply.ms/');
 });
 
+test('new hiring guides and the worksheet retain first landing when sending to verified employer samples', () => {
+  for (const landing of ['/hiring-cost-worksheet', '/hire-a-bookkeeper', '/hire-a-b2b-sales-representative',
+    '/hire-a-maintenance-technician', '/hire-a-manufacturing-engineer']) {
+    const listeners = {};
+    const attribution = load(landing, 'https://www.google.com/search?q=private', {listeners});
+    assert.equal(attribution.first.landing, landing);
+    for (const sample of ['scorecard', 'offer-letter']) {
+      const link = {href: 'https://apply.ms/help/samples/' + sample + '/'};
+      listeners.click({target: {closest: () => link}});
+      const dest = new URL(link.href);
+      assert.equal(dest.searchParams.get('ms_landing'), landing);
+      assert.equal(dest.searchParams.get('ms_source'), 'google');
+      assert.ok(!link.href.includes('private'));
+    }
+  }
+});
+
 test('public analytics uses the canonical path, strips private data, and loads only on production', () => {
   const analytics=readFileSync(new URL('../../assets/site-analytics.js',import.meta.url),'utf8');
   function measure(host, query) {
