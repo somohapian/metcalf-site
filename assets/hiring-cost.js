@@ -3,25 +3,6 @@
   'use strict';
   const sheet = document.querySelector('.cost-worksheet');
   if (!sheet) return;
-  const disclosure = sheet.querySelector('.worksheet-disclosure');
-  let openBeforePrint;
-  if (disclosure) {
-    function revealLinkedField() {
-      const target = document.getElementById(location.hash.slice(1));
-      if (target && sheet.contains(target)) {
-        disclosure.open = true;
-        if (target.tagName === 'DETAILS') target.open = true;
-        target.scrollIntoView();
-      }
-    }
-    window.addEventListener('hashchange', revealLinkedField);
-    revealLinkedField();
-    window.addEventListener('beforeprint', () => {
-      openBeforePrint = disclosure.open;
-      disclosure.open = true;
-    });
-    window.addEventListener('afterprint', () => { disclosure.open = openBeforePrint; });
-  }
   const labor = sheet.querySelectorAll('#cost-time tbody tr');
   const cashRows = sheet.querySelectorAll('#cost-cash tbody tr:not(#daily-ads):not(#ad-days):not(#ad-credit)');
   const money = new Intl.NumberFormat('en-US', {style:'currency', currency:'USD'});
