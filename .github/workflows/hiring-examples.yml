@@ -1,0 +1,25 @@
+name: Hiring guide navigation
+on:
+  pull_request:
+    paths:
+      - 'hire-a-*.html'
+      - 'hire-without-a-placement-fee.html'
+      - 'assets/hiring-examples.*'
+      - 'scripts/test_hiring_examples.mjs'
+      - '.github/workflows/hiring-examples.yml'
+permissions:
+  contents: read
+jobs:
+  webkit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Test native selection, role content and browser history
+        run: |
+          npm install --prefix "$RUNNER_TEMP/role-browser" --no-package-lock --no-save playwright@1.62.1
+          "$RUNNER_TEMP/role-browser/node_modules/.bin/playwright" install --with-deps webkit
+          PLAYWRIGHT_MODULE="$RUNNER_TEMP/role-browser/node_modules/playwright" node scripts/test_hiring_examples.mjs
