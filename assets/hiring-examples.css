@@ -1,0 +1,44 @@
+.hiring-examples {
+  max-width: 23rem;
+  margin: 0 auto 1.5rem;
+  text-align: left;
+  font: 400 1rem/1.4 var(--body);
+  color: var(--ink);
+}
+.hiring-examples details {
+  border: 1px solid var(--theme-muted, var(--ink-soft));
+  border-radius: .35rem;
+  background: var(--paper);
+}
+.hiring-examples summary {
+  cursor: pointer;
+  padding: .65rem 1rem;
+}
+.hiring-examples strong {
+  display: block;
+  margin-left: 1rem;
+  font-weight: 600;
+}
+.hiring-examples ul {
+  list-style: none;
+  border-top: 1px solid var(--rule);
+}
+.hiring-examples a {
+  display: block;
+  min-height: 44px;
+  padding: .65rem 1rem;
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
+.hiring-examples a[aria-current="page"] {
+  font-weight: 600;
+  background: var(--paper-warm);
+}
+.hiring-examples :focus-visible {
+  outline: 3px solid var(--brick);
+  outline-offset: 2px;
+}
+@media print {
+  .hiring-examples { display: none; }
+}
