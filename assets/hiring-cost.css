@@ -72,3 +72,9 @@
 
 .cost-sr-status { position:absolute; width:1px; height:1px; padding:0; border:0; clip-path:inset(50%); overflow:hidden; white-space:nowrap; }
 @media print { .cost-sr-status { display:none!important; } }
+
+.cost-worksheet .worksheet-disclosure > summary { color:var(--ink); text-decoration:underline; text-underline-offset:.18em; }
+@media print {
+ .worksheet-disclosure::details-content { display:block; content-visibility:visible; }
+ .worksheet-disclosure > summary { display:none; }
+}
