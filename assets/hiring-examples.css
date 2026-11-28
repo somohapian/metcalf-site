@@ -1,7 +1,12 @@
+/* Only the five role-example guides load this stylesheet. Keep the introduction,
+   picker and first question together without changing the article's later rhythm. */
+.page-hero:has(> .hiring-examples) { padding-bottom: clamp(1.5rem, 3.5vw, 2.75rem); }
+.page-hero:has(> .hiring-examples) + .prose > section:first-child,
+.page-hero:has(> .hiring-examples) + .prose > section:first-child > :first-child { margin-top: 0; }
+
 .hiring-examples {
   position: relative;
-  width: fit-content;
-  max-width: 100%;
+  width: min(100%, 32rem);
   margin: 1.4rem auto 0;
   color: var(--ink);
   text-align: left;
@@ -21,10 +26,13 @@
 }
 .hiring-examples summary::-webkit-details-marker { display: none; }
 .hiring-examples .example-prompt {
+  flex: none;
+  white-space: nowrap;
   font-size: .8125rem;
   color: var(--theme-muted);
 }
 .hiring-examples strong {
+  white-space: nowrap;
   padding-left: .65rem;
   border-left: 1px solid var(--rule);
   font-weight: 550;
@@ -33,7 +41,7 @@
   content: "";
   flex: 0 0 .4rem;
   height: .4rem;
-  margin: -.2rem .1rem 0 .1rem;
+  margin: -.2rem .1rem 0 auto;
   border: solid var(--theme-accent-text);
   border-width: 0 1.5px 1.5px 0;
   transform: rotate(45deg);
@@ -98,7 +106,7 @@
     clip-path: inset(50%);
     white-space: nowrap;
   }
-  .hiring-examples strong { padding-left: 0; border: 0; }
+  .hiring-examples strong { white-space: normal; padding-left: 0; border: 0; }
 }
 @media print {
   .hiring-examples { display: none; }
