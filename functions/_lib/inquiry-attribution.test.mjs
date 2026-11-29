@@ -98,7 +98,7 @@ test('only approved upstream labels travel to an employer link', () => {
 });
 
 test('new hiring guides and the worksheet retain first landing when sending to verified employer samples', () => {
-  for (const landing of ['/hiring-cost-worksheet', '/hire-a-bookkeeper', '/hire-a-b2b-sales-representative',
+  for (const landing of ['/hiring-cost-worksheet', '/hire-a-service-dispatcher', '/hire-a-bookkeeper', '/hire-a-b2b-sales-representative',
     '/hire-a-maintenance-technician', '/hire-a-manufacturing-engineer']) {
     const listeners = {};
     const attribution = load(landing, 'https://www.google.com/search?q=private', {listeners});

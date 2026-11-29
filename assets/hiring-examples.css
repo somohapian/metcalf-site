@@ -1,8 +1,11 @@
-/* Only the five role-example guides load this stylesheet. Keep the introduction,
+/* Only the general guide and five role examples load this stylesheet. Keep the introduction,
    picker and first question together without changing the article's later rhythm. */
 .page-hero:has(> .hiring-examples) { padding-bottom: clamp(1.5rem, 3.5vw, 2.75rem); }
 .page-hero:has(> .hiring-examples) + .prose > section:first-child,
 .page-hero:has(> .hiring-examples) + .prose > section:first-child > :first-child { margin-top: 0; }
+
+.page-hero .example-return { margin: 0 0 1rem; font: 400 .9375rem/1.4 var(--body); }
+.page-hero .example-return a { color: var(--theme-accent-text); text-underline-offset: .15em; }
 
 .hiring-examples {
   position: relative;

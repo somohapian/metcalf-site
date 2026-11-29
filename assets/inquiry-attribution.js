@@ -11,7 +11,7 @@
 
   // Only paths belonging to public marketing pages can enter a receipt.
   var path = location.pathname.replace(/\/$/, '').replace(/\.html$/, '') || '/';
-  var publicPath = /^\/(?:about|activate|assess|blog(?:\/[a-z0-9-]{1,160})?|candidates|close|comparison|contact|faq|fractional-recruiting|hire-a-(?:b2b-sales-representative|bookkeeper|maintenance-technician|manufacturing-engineer)|hire-without-a-placement-fee|hiring-cost-worksheet|jay-metcalf|keep(?:-check-in|-concern)?|privacy|recruiting-partner(?:-plus|-pro)?|services|source|stack(?:-field-guide|-method)?|talk|terms|who-we-serve)?$/;
+  var publicPath = /^\/(?:about|activate|assess|blog(?:\/[a-z0-9-]{1,160})?|candidates|close|comparison|contact|faq|fractional-recruiting|hire-a-(?:service-dispatcher|b2b-sales-representative|bookkeeper|maintenance-technician|manufacturing-engineer)|hire-without-a-placement-fee|hiring-cost-worksheet|jay-metcalf|keep(?:-check-in|-concern)?|privacy|recruiting-partner(?:-plus|-pro)?|services|source|stack(?:-field-guide|-method)?|talk|terms|who-we-serve)?$/;
   if (!publicPath.test(path)) return;
 
   function externalReferrer() {
@@ -59,7 +59,7 @@
   save('sessionStorage', visitKey, visit);
   // Carry only broad, non-identifying source labels to employer pages on apply.ms.
   // Use separate parameters so this handoff cannot rewrite the visit's Google campaign.
-  var handoffLandings = new Set('/ /about /activate /assess /blog /close /comparison /contact /faq /fractional-recruiting /hire-without-a-placement-fee /hiring-cost-worksheet /hire-a-b2b-sales-representative /hire-a-bookkeeper /hire-a-maintenance-technician /hire-a-manufacturing-engineer /jay-metcalf /keep /keep-check-in /keep-concern /recruiting-partner /recruiting-partner-plus /recruiting-partner-pro /services /source /stack-field-guide /stack-method /talk /who-we-serve'.split(' '));
+  var handoffLandings = new Set('/ /about /activate /assess /blog /close /comparison /contact /faq /fractional-recruiting /hire-without-a-placement-fee /hiring-cost-worksheet /hire-a-service-dispatcher /hire-a-b2b-sales-representative /hire-a-bookkeeper /hire-a-maintenance-technician /hire-a-manufacturing-engineer /jay-metcalf /keep /keep-check-in /keep-concern /recruiting-partner /recruiting-partner-plus /recruiting-partner-pro /services /source /stack-field-guide /stack-method /talk /who-we-serve'.split(' '));
   var destinations = new Set(['/', '/help/', '/help/samples/free-careers-page/', '/help/samples/scorecard/', '/help/samples/offer-letter/']);
   var allowedSources = new Set(['google','bing','duckduckgo','yahoo','chatgpt.com','perplexity.ai','gemini.google.com','claude.ai','grok.com','linkedin','facebook','newsletter','partner','metcalfsearch.com']);
   var allowedMedia = new Set(['organic','ai-assistant','referral','email','social','paid-social','cpc']);

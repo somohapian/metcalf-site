@@ -7,12 +7,12 @@
   if (location.protocol !== 'https:' || !/^(www\.)?metcalfsearch\.com$/.test(location.hostname) || window['ga-disable-' + stream]) return;
 
   var pages = new Set(('/ /about /activate /assess /blog /candidates /close /comparison /contact /faq /fractional-recruiting ' +
-    '/hire-a-b2b-sales-representative /hire-a-bookkeeper /hire-a-maintenance-technician /hire-a-manufacturing-engineer ' +
+    '/hire-a-service-dispatcher /hire-a-b2b-sales-representative /hire-a-bookkeeper /hire-a-maintenance-technician /hire-a-manufacturing-engineer ' +
     '/hire-without-a-placement-fee /hiring-cost-worksheet /jay-metcalf /keep /keep-check-in /keep-concern /privacy ' +
     '/recruiting-partner /recruiting-partner-plus /recruiting-partner-pro /services /source /stack /stack-field-guide ' +
     '/stack-method /talk /terms /who-we-serve').split(' '));
   var resources = new Set(['/candidate-tracker.pdf', '/interview-worksheet.pdf', '/keep-check-in.pdf', '/keep-concern.pdf', '/stack-field-guide.pdf']);
-  var guides = new Set(('/assess /close /hire-a-b2b-sales-representative /hire-a-bookkeeper /hire-a-maintenance-technician ' +
+  var guides = new Set(('/assess /close /hire-a-service-dispatcher /hire-a-b2b-sales-representative /hire-a-bookkeeper /hire-a-maintenance-technician ' +
     '/hire-a-manufacturing-engineer /hire-without-a-placement-fee /keep /keep-check-in /keep-concern /source /stack-field-guide /talk').split(' '));
   var rosiePages = new Set(['/', '/help', '/help/samples/free-careers-page', '/help/samples/scorecard', '/help/samples/offer-letter']);
 
