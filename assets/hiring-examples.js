@@ -4,7 +4,6 @@
 
   const fallback = nav.querySelector('details');
   const current = fallback.querySelector('a[aria-current="page"]');
-  if (!current) return;
 
   const links = Array.from(fallback.querySelectorAll('a[href]'));
   const control = document.createElement('label');
@@ -14,6 +13,14 @@
   prompt.textContent = fallback.querySelector('.example-prompt').textContent;
   const select = document.createElement('select');
   select.setAttribute('aria-description', 'Choosing a role opens its guide.');
+  if (!current) {
+    const placeholder = document.createElement('option');
+    placeholder.value = '';
+    placeholder.textContent = fallback.querySelector('summary strong').textContent;
+    placeholder.disabled = true;
+    placeholder.defaultSelected = true;
+    select.appendChild(placeholder);
+  }
   for (const link of links) {
     const option = document.createElement('option');
     option.textContent = link.textContent;
@@ -23,10 +30,10 @@
   }
 
   function restoreRole() {
-    select.value = current.getAttribute('href');
+    select.value = current ? current.getAttribute('href') : '';
   }
   select.addEventListener('change', () => {
-    const destination = links[select.selectedIndex];
+    const destination = links.find(link => link.getAttribute('href') === select.value);
     // The cached page must still show its own role on Back. Follow the original
     // link so normal navigation, history and site click measurement stay intact.
     restoreRole();
