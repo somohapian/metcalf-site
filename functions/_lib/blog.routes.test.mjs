@@ -8,6 +8,10 @@ import { onRequestGet as getSitemap } from '../blog/sitemap.xml.js';
 import { RETIRED_SLUGS, SECURITY_HEADERS } from './blog.js';
 import { PUBLISHED_POSTS } from './publications.js';
 
+const publishedPosts = PUBLISHED_POSTS.slice();
+test.beforeEach(() => { PUBLISHED_POSTS.length = 0; });
+test.afterEach(() => { PUBLISHED_POSTS.splice(0, PUBLISHED_POSTS.length, ...publishedPosts); });
+
 const template = readFileSync(new URL('../../blog.html', import.meta.url), 'utf8');
 const notFound = readFileSync(new URL('../../404.html', import.meta.url), 'utf8');
 const futurePost = {
