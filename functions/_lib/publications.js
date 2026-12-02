@@ -26,5 +26,23 @@ I wouldn’t spend the next few days cramming the architecture. I’d have one d
 [Read Jay's reply on Reddit](https://www.reddit.com/r/interviews/comments/1y8mkr4/how_do_you_steer_an_interviewer_away_from_shaky/19tdybprjp337/)
 
 [Read the original post and full discussion](https://www.reddit.com/r/interviews/comments/1y8mkr4/how_do_you_steer_an_interviewer_away_from_shaky/)`
+  },
+  {
+    slug: 'finally-got-job-offer-recruiting-experiences-19tfqlh8ytsv8',
+    title: 'Finally got a job offer. These are my recruiting experiences throughout almost a year of unemployment.',
+    author: 'jay',
+    published_at: '2026-12-01',
+    meta_description: 'Jay congratulates a job seeker after a rough search and argues recruiters should have basic licensing and shared standards.',
+    body: `Context: The poster finally received a fully remote job offer after nearly a year of unemployment following a layoff, and shared a recap of their recruiting experiences during the search.
+
+Jay's reply in r/recruitinghell
+
+First of all - congratulations. It has to be a relief.
+
+Second - I'm sorry you had such a tough journey. I really think there should be some kind of basic regulation or license to be a recruiter... the same way a realtor or insurance agent or hairstylist has to have to operate. A way to make sure we have a shared expectation of what's acceptable.
+
+[Read Jay's reply on Reddit](https://www.reddit.com/r/recruitinghell/comments/1y9hks5/finally_got_a_job_offer_these_are_my_recruiting/19tfqlh8ytsv8/)
+
+[Read the original post and full discussion](https://www.reddit.com/r/recruitinghell/comments/1y9hks5/finally_got_a_job_offer_these_are_my_recruiting/)`
   }
 ];
