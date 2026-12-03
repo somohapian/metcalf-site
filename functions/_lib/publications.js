@@ -48,5 +48,31 @@ Second - I'm sorry you had such a tough journey. I really think there should be 
 [Read Jay's reply on Reddit](https://www.reddit.com/r/recruitinghell/comments/1y9hks5/finally_got_a_job_offer_these_are_my_recruiting/19tfqlh8ytsv8/)
 
 [Read the original post and full discussion](https://www.reddit.com/r/recruitinghell/comments/1y9hks5/finally_got_a_job_offer_these_are_my_recruiting/)`
+  },
+  {
+    slug: 'vp-hiring-manager-another-week-or-so-19tjimmaggk6b',
+    title: 'VP/Hiring manager asked for “another week or so” after my interview and follow-up. How would you read her reply?',
+    author: 'jay',
+    published_at: '2026-12-03',
+    meta_description: 'Jay says the extra week is either an honest delay or stalling for another candidate, so stay professional and set a specific follow-up cadence.',
+    body: `Context: The poster interviewed with a VP the Friday before Thanksgiving and felt it went well. After a follow-up, the VP asked for "another week or so" to finalize a few things, and the poster wants to know whether that sounds promising.
+
+Jay's reply in r/interviews
+
+One of 2 things most likely- 
+1- she's telling the truth. I does happen! 
+2- There is another promising candidate and they are stalling. 
+
+In my experience, there are a couple reasons for stalling. Sometimes hiring managers just 'want to make sure we have talked to enough people' which makes me CRAZY but it does happen. Sometimes, there's an offer on the table to someone else, and they are waiting to see if the other candidate accepts before they say yes or no to #2. 
+
+Either way, not a lot you can do other than continue to be professional, top of mind, and available. I would definitely try to lock down specific follow-up cadence for your own sanity as much as anything. If she's going to be gone a week, something like "Hope you enjoy the trip, what day should I follow up?"
+
+SOME people will tell you to try to pressure with something like 'I need to decide by ___ - you're my first choice but I do have another offer' but I have seen that backfire as much as work out. 
+
+GOOD LUCK FELLOW INTERNET DENIZEN!
+
+[Read Jay's reply on Reddit](https://www.reddit.com/r/interviews/comments/1yb8ot5/vphiring_manager_asked_for_another_week_or_so/19tjimmaggk6b/)
+
+[Read the original post and full discussion](https://www.reddit.com/r/interviews/comments/1yb8ot5/vphiring_manager_asked_for_another_week_or_so/)`
   }
 ];
