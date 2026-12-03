@@ -6,9 +6,13 @@ import { onRequestGet as getPost } from '../blog/[slug].js';
 import { onRequestGet as getIndex } from '../blog/index.js';
 import { onRequestGet as getSitemap } from '../blog/sitemap.xml.js';
 import { RETIRED_SLUGS, SECURITY_HEADERS } from './blog.js';
-import { PUBLISHED_POSTS } from './publications.js';
+import { PINNED_POST_SLUG, PUBLISHED_POSTS } from './publications.js';
 
 const publishedPosts = PUBLISHED_POSTS.slice();
+test('the editorial pin points to a current approved article or is empty', () => {
+  assert.ok(!PINNED_POST_SLUG || publishedPosts.some(post =>
+    post.slug === PINNED_POST_SLUG && !RETIRED_SLUGS.has(post.slug)));
+});
 test.beforeEach(() => { PUBLISHED_POSTS.length = 0; });
 test.afterEach(() => { PUBLISHED_POSTS.splice(0, PUBLISHED_POSTS.length, ...publishedPosts); });
 
@@ -47,7 +51,7 @@ test('empty approved list keeps all five guides and removes all article listings
   assert.equal(response.status, 200);
   assertSecurityHeaders(response);
   const html = await response.text();
-  assert.equal((html.match(/class="blog-guide-label">Guide/g) || []).length, 5);
+  assert.equal((html.match(/<li><div><h3><a href="\/(?:source|talk|assess|close|keep)"/g) || []).length, 5);
   for (const guide of ['source', 'talk', 'assess', 'close', 'keep']) assert.ok(html.includes(`href="/${guide}"`));
   assert.ok(!html.includes('<!--BLOG:'));
   assert.ok(!/href="\/blog\/[^"#]+"/.test(html));
