@@ -181,7 +181,9 @@ test('index page renders the archive without reviving retired picks and recent r
   writeFileSync(join(RENDER, 'index.html'), html);
   assertClean(html, 'index');
   assert.ok(html.includes('<title>Practical Hiring Advice and Articles | Metcalf Search</title>'));
-  assert.ok(html.includes('<h2>Article highlights</h2>'));
+  assert.ok(html.includes('<h2>Hiring conversations</h2>'));
+  assert.ok(html.includes('href="#blog-guides-heading"'));
+  assert.ok(html.includes('id="blog-guides-heading" tabindex="-1"'));
   assert.ok(html.includes('"headline":"Practical answers to hiring problems."'));
   assert.ok(html.includes('"dateModified":"2026-11-15"'));
   assert.ok(html.includes('<ul class="blog-post-list">'));
@@ -200,7 +202,7 @@ test('index page renders the archive without reviving retired picks and recent r
 test('index page renders only guides when no publications are supplied', () => {
   const html = renderIndexPage(template, {});
   assertClean(html, 'index-empty');
-  assert.ok(!html.includes('Article highlights'));
+  assert.ok(!html.includes('Hiring conversations'));
   assert.ok(!html.includes('Archive loading'));
   assert.equal((html.match(/<li><div><h3><a href="\/(?:source|talk|assess|close|keep)"/g) || []).length, 5);
 });
@@ -519,7 +521,7 @@ test('one pin plus latest articles, with every remaining article grouped once', 
   const posts = dates.map((date, i) => ({slug: 'entry-' + i, title: 'Entry ' + i, published_at:date, meta_description:'Original excerpt.'}));
   const now = new Date('2026-12-10T16:00:00Z');
   const html = renderArchive(posts, now, 'entry-9');
-  const [cards, rest] = html.split('<h3 class="blog-older-heading">');
+  const [cards, rest] = html.split('<section class="blog-archive"');
   assert.equal((cards.match(/class="blog-card"/g) || []).length, 4);
   assert.deepEqual([...cards.matchAll(/href="([^"]+)"/g)].map(m => m[1]), ['/blog/entry-9','/blog/entry-0','/blog/entry-1','/blog/entry-2']);
   assert.ok(cards.includes('Pinned') && cards.includes('Original excerpt.'));

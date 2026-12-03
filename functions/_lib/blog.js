@@ -463,7 +463,7 @@ export function renderArchive(posts, now = new Date(), pinnedSlug = '') {
     if (date.startsWith(priorMonth)) return monthLabel(priorMonth);
     return date.slice(0, 4);
   });
-  let archive = '<h3 class="blog-older-heading">Earlier articles</h3>';
+  let archive = '<section class="blog-archive" aria-label="Article archive"><span class="archive-label">Archive</span>';
   for (const [label, entries] of groups) {
     if (/^\d{4}$/.test(label)) {
       let months = '';
@@ -475,7 +475,7 @@ export function renderArchive(posts, now = new Date(), pinnedSlug = '') {
       archive += archiveFold(label, entries.length, archiveLinks(entries));
     }
   }
-  return cards + archive;
+  return cards + archive + '</section>';
 }
 /* -------------------------------------------------------------- markdown */
 
@@ -618,7 +618,7 @@ export function renderIndexPage(templateHtml, data) {
   html = replaceRegion(html, 'RECENT_WEEKLY',
     renderRecent(info.weekly || [], 'No weekly roundups in the last thirty days.'));
   const archive = renderArchive(info.archive || [], undefined, info.pinnedSlug);
-  html = replaceRegion(html, 'ARCHIVE', archive ? '<h2>Article highlights</h2>' + archive : '');
+  html = replaceRegion(html, 'ARCHIVE', archive ? '<h2>Hiring conversations</h2>' + archive : '');
   return html;
 }
 
