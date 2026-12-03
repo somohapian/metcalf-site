@@ -60,7 +60,7 @@ Second - I'm sorry you had such a tough journey. I really think there should be 
 Jay's reply in r/interviews
 
 One of 2 things most likely- 
-1- she's telling the truth. I does happen! 
+1- she's telling the truth. It does happen! 
 2- There is another promising candidate and they are stalling. 
 
 In my experience, there are a couple reasons for stalling. Sometimes hiring managers just 'want to make sure we have talked to enough people' which makes me CRAZY but it does happen. Sometimes, there's an offer on the table to someone else, and they are waiting to see if the other candidate accepts before they say yes or no to #2. 
