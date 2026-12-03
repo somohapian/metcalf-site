@@ -391,92 +391,92 @@ export function renderRecent(posts, emptyMessage) {
 
 /* --------------------------------------------------------------- archive */
 
-export function renderArchive(posts, now) {
-  const published = (Array.isArray(posts) ? posts : [])
-    .filter((post) => post && safeSlug(post.slug) && !isRetired(post.slug))
-    .slice().sort((a, b) =>
-      isoDate(b.published_at || b.week_of_date).localeCompare(isoDate(a.published_at || a.week_of_date)));
-  if (!published.length) return '';
-  // Always keep the newest six visible, regardless of the age of the articles.
-  const latest = '<ul class="blog-post-list">' + published.slice(0, 6).map((post) => {
-    const slug = safeSlug(post.slug);
-    const title = escapeHtml(cleanInline(post.title || post.slug));
-    const date = isoDate(post.published_at || post.week_of_date);
-    const dateLabel = formatDate(post.published_at || post.week_of_date);
-    const excerpt = truncate(cleanInline(post.excerpt || post.intro_paragraph || ''), 220);
-    return '<li>' + (date ? `<time datetime="${date}">${escapeHtml(dateLabel)}</time>` : '') +
-      `<h3><a href="/blog/${escapeHtml(slug)}">${title}</a></h3>` +
-      (excerpt ? `<p>${escapeHtml(excerpt)}</p>` : '') + '</li>';
+function articleLink(post) {
+  return `<a href="/blog/${escapeHtml(safeSlug(post.slug))}">${escapeHtml(cleanInline(post.title || post.slug))}</a>`;
+}
+
+function postDate(post) {
+  return isoDate(post.published_at || post.week_of_date);
+}
+
+function articleCard(post, pinnedSlug) {
+  const date = postDate(post);
+  const excerpt = truncate(cleanInline(post.excerpt || post.meta_description || post.intro_paragraph || ''), 175);
+  const pinned = post.slug === pinnedSlug ? '<span class="pin-label">Pinned</span>' : '';
+  return '<li><article class="blog-card"><div class="card-byline">' + pinned +
+    (date ? `<time datetime="${date}">${formatDate(date)}</time>` : '') +
+    `</div><h3>${articleLink(post)}</h3>` + (excerpt ? `<p>${escapeHtml(excerpt)}</p>` : '') + '</article></li>';
+}
+
+function archiveLinks(posts) {
+  return '<ul class="archive-list">' + posts.map(post => {
+    const date = postDate(post);
+    return '<li>' + articleLink(post) +
+      (date ? `<time datetime="${date}">${formatDayMonth(date)}</time>` : '') + '</li>';
   }).join('') + '</ul>';
-  const list = published.slice(6);
-  if (!list.length) return latest;
+}
+
+function archiveFold(label, count, contents) {
+  return `<details class="archive-fold"><summary><span>${escapeHtml(label)}</span>` +
+    `<small>${count} ${count === 1 ? 'article' : 'articles'}</small></summary>${contents}</details>`;
+}
+
+function groupBy(posts, keyFor) {
   const groups = new Map();
-  for (const post of list) {
-    const key = monthKey(post.published_at || post.week_of_date) || '';
+  for (const post of posts) {
+    const key = keyFor(post);
     if (!groups.has(key)) groups.set(key, []);
     groups.get(key).push(post);
   }
-  const keys = Array.from(groups.keys()).filter(Boolean).sort().reverse();
-  const today = now instanceof Date ? now : new Date();
-  const nowIndex = today.getUTCFullYear() * 12 + today.getUTCMonth();
-  const monthIndex = (key) => {
-    const [y, m] = key.split('-').map(Number);
-    return y * 12 + (m - 1);
-  };
-  const postLines = (key) => {
-    const entries = groups.get(key).slice().sort((a, b) => {
-      const left = isoDate(a.published_at || a.week_of_date);
-      const right = isoDate(b.published_at || b.week_of_date);
-      return right.localeCompare(left);
-    });
-    let out = '<ul class="archive-list">';
-    for (const post of entries) {
-      const slug = safeSlug(post.slug);
-      if (!slug) continue;
-      const title = escapeHtml(cleanInline(post.title || post.slug));
-      const day = formatDayMonth(post.published_at || post.week_of_date);
-      out += `<li><a href="/blog/${escapeHtml(slug)}">${title}</a>` +
-        (day ? ` <span class="pick-source">${escapeHtml(day)}</span>` : '') + '</li>';
-    }
-    return out + '</ul>';
-  };
-  const count = (n) => `${n} ${n === 1 ? 'post' : 'posts'}`;
-  const fold = (label, n, inner, open) =>
-    `<details class="archive-fold"${open ? ' open' : ''}><summary>${escapeHtml(label)}` +
-    ` <span class="pick-source">${escapeHtml(count(n))}</span></summary>${inner}</details>`;
-
-  // The last three months stand on their own, one line each, newest open.
-  // Everything older folds into one line per year, with the months inside,
-  // so the archive never runs past a handful of lines.
-  let html = '';
-  const years = new Map();
-  let first = true;
-  for (const key of keys) {
-    const age = nowIndex - monthIndex(key);
-    const n = groups.get(key).length;
-    if (age < 3) {
-      html += fold(monthLabel(key), n, postLines(key), first);
-      first = false;
-    } else {
-      const year = key.slice(0, 4);
-      if (!years.has(year)) years.set(year, []);
-      years.get(year).push(key);
-    }
-  }
-  for (const [year, monthKeys] of years) {
-    let inner = '';
-    let total = 0;
-    for (const key of monthKeys) {
-      const n = groups.get(key).length;
-      total += n;
-      inner += fold(monthLabel(key), n, postLines(key), false);
-    }
-    const label = Number(year) === today.getUTCFullYear() ? `Earlier in ${year}` : year;
-    html += fold(label, total, inner, false);
-  }
-  return latest + '<h3 class="blog-older-heading">Older articles</h3>' + html;
+  return groups;
 }
 
+export function renderArchive(posts, now = new Date(), pinnedSlug = '') {
+  const published = (Array.isArray(posts) ? posts : [])
+    .filter(post => post && safeSlug(post.slug) && !isRetired(post.slug))
+    .sort((a, b) => postDate(b).localeCompare(postDate(a)));
+  if (!published.length) return '';
+  const pin = published.find(post => post.slug === pinnedSlug);
+  const ordered = pin ? [pin, ...published.filter(post => post !== pin)] : published;
+  const cards = '<ul class="blog-post-list">' + ordered.slice(0, 4)
+    .map(post => articleCard(post, pinnedSlug)).join('') + '</ul>';
+  const older = ordered.slice(4);
+  if (!older.length) return cards;
+
+  // Treat publication dates as calendar dates, with weeks starting Monday on Jay's clock.
+  const today = new Intl.DateTimeFormat('sv-SE', {timeZone: 'America/New_York'}).format(now);
+  const monday = new Date(today + 'T00:00:00Z');
+  monday.setUTCDate(monday.getUTCDate() - (monday.getUTCDay() + 6) % 7);
+  const thisWeek = monday.toISOString().slice(0, 10);
+  monday.setUTCDate(monday.getUTCDate() - 7);
+  const lastWeek = monday.toISOString().slice(0, 10);
+  const currentMonth = today.slice(0, 7);
+  const priorMonth = new Date(Date.UTC(Number(today.slice(0, 4)), Number(today.slice(5, 7)) - 2, 1))
+    .toISOString().slice(0, 7);
+
+  const groups = groupBy(older, post => {
+    const date = postDate(post);
+    if (!date) return 'Undated';
+    if (date >= thisWeek) return 'This week';
+    if (date >= lastWeek) return 'Last week';
+    if (date.startsWith(currentMonth)) return 'Earlier this month';
+    if (date.startsWith(priorMonth)) return monthLabel(priorMonth);
+    return date.slice(0, 4);
+  });
+  let archive = '<h3 class="blog-older-heading">Earlier articles</h3>';
+  for (const [label, entries] of groups) {
+    if (/^\d{4}$/.test(label)) {
+      let months = '';
+      for (const [month, items] of groupBy(entries, post => postDate(post).slice(0, 7))) {
+        months += archiveFold(monthLabel(month), items.length, archiveLinks(items));
+      }
+      archive += archiveFold(label, entries.length, months);
+    } else {
+      archive += archiveFold(label, entries.length, archiveLinks(entries));
+    }
+  }
+  return cards + archive;
+}
 /* -------------------------------------------------------------- markdown */
 
 function inlineMarkdown(escaped) {
@@ -617,8 +617,8 @@ export function renderIndexPage(templateHtml, data) {
     renderRecent(info.rosie || [], 'No daily notes in the last seven days.'));
   html = replaceRegion(html, 'RECENT_WEEKLY',
     renderRecent(info.weekly || [], 'No weekly roundups in the last thirty days.'));
-  const archive = renderArchive(info.archive || []);
-  html = replaceRegion(html, 'ARCHIVE', archive ? '<h2>Videos and practical hiring advice</h2>' + archive : '');
+  const archive = renderArchive(info.archive || [], undefined, info.pinnedSlug);
+  html = replaceRegion(html, 'ARCHIVE', archive ? '<h2>Article highlights</h2>' + archive : '');
   return html;
 }
 

@@ -181,11 +181,11 @@ test('index page renders the archive without reviving retired picks and recent r
   writeFileSync(join(RENDER, 'index.html'), html);
   assertClean(html, 'index');
   assert.ok(html.includes('<title>Practical Hiring Advice and Articles | Metcalf Search</title>'));
-  assert.ok(html.includes('<h2>Videos and practical hiring advice</h2>'));
+  assert.ok(html.includes('<h2>Article highlights</h2>'));
   assert.ok(html.includes('"headline":"Practical answers to hiring problems."'));
   assert.ok(html.includes('"dateModified":"2026-11-15"'));
   assert.ok(html.includes('<ul class="blog-post-list">'));
-  assert.equal((html.match(/class="blog-guide-label">Guide/g) || []).length, 5);
+  assert.equal((html.match(/<li><div><h3><a href="\/(?:source|talk|assess|close|keep)"/g) || []).length, 5);
   assert.ok(html.includes('href="/contact"'));
   assert.ok(html.includes('Columbus, Ohio'));
   assert.ok(html.includes('https://apply.ms/'));
@@ -200,9 +200,9 @@ test('index page renders the archive without reviving retired picks and recent r
 test('index page renders only guides when no publications are supplied', () => {
   const html = renderIndexPage(template, {});
   assertClean(html, 'index-empty');
-  assert.ok(!html.includes('Videos and practical hiring advice'));
+  assert.ok(!html.includes('Article highlights'));
   assert.ok(!html.includes('Archive loading'));
-  assert.equal((html.match(/class="blog-guide-label">Guide/g) || []).length, 5);
+  assert.equal((html.match(/<li><div><h3><a href="\/(?:source|talk|assess|close|keep)"/g) || []).length, 5);
 });
 
 test('daily post page renders', () => {
@@ -513,23 +513,26 @@ test('static and dynamic pages enforce the same integration-safe security baseli
 });
 
 // A fresh page must not make old, real publications disappear inside two folds.
-test('six old articles stay visible when a seventh moves into the older archive', () => {
-  const articles = Array.from({length: 7}, (_, i) => ({slug: 'article-' + i, title: 'Article ' + i, excerpt: 'An existing summary.', published_at: '2026-05-0' + (i + 1)}));
-  const small = renderArchive(articles.slice(0, 6), new Date('2026-11-14T00:00:00Z'));
-  assert.equal((small.match(/<h3>/g) || []).length, 6);
-  assert.ok(!small.includes('<details'));
-  assert.ok(small.indexOf('/blog/article-5') < small.indexOf('/blog/article-0'));
-  const large = renderArchive(articles, new Date('2026-11-14T00:00:00Z'));
-  assert.ok(large.includes('<details'));
-  const visible = large.split('<h3 class="blog-older-heading">')[0];
-  assert.equal((visible.match(/<h3>/g) || []).length, 6);
-  assert.ok(visible.includes('/blog/article-6'));
-  assert.ok(!visible.includes('/blog/article-0'));
-  const withRetired = renderArchive([{slug:'ep-794-can-automation-make-hiring-more-human',title:'Retired',published_at:'2026-12-01'}, ...articles]);
-  assert.ok(!withRetired.includes('/blog/ep-794-can-automation-make-hiring-more-human'));
-  assert.ok(withRetired.split('<h3 class="blog-older-heading">')[0].includes('/blog/article-1'));
-  articles.forEach(post => assert.ok(large.includes('/blog/' + post.slug)));
-  assert.deepEqual(unbalancedTags(small + large), []);
+test('one pin plus latest articles, with every remaining article grouped once', () => {
+  const dates = ['2026-12-10','2026-12-09','2026-12-08','2026-12-07','2026-12-06','2026-12-01',
+    '2026-11-28','2026-10-11','2025-12-11','2025-07-11',''];
+  const posts = dates.map((date, i) => ({slug: 'entry-' + i, title: 'Entry ' + i, published_at:date, meta_description:'Original excerpt.'}));
+  const now = new Date('2026-12-10T16:00:00Z');
+  const html = renderArchive(posts, now, 'entry-9');
+  const [cards, rest] = html.split('<h3 class="blog-older-heading">');
+  assert.equal((cards.match(/class="blog-card"/g) || []).length, 4);
+  assert.deepEqual([...cards.matchAll(/href="([^"]+)"/g)].map(m => m[1]), ['/blog/entry-9','/blog/entry-0','/blog/entry-1','/blog/entry-2']);
+  assert.ok(cards.includes('Pinned') && cards.includes('Original excerpt.'));
+  for (const label of ['This week','Last week','November 2026','2026','2025','Undated']) assert.ok(rest.includes('>'+label+'<'),label);
+  for (const post of posts) assert.equal(html.split('href="/blog/'+post.slug+'"').length, 2);
+  assert.ok(!rest.includes(' open'));
+  assert.deepEqual(unbalancedTags(html), []);
+  assert.equal(renderArchive(posts,now,'missing'),renderArchive(posts,now));
+  assert.ok(!renderArchive(posts.slice(0,4),now).includes('<details'));
+  const boundary = renderArchive(posts, new Date('2026-12-07T02:00:00Z'));
+  assert.ok(boundary.includes('This week'));
+  assert.match(boundary, /This week<[^]*?href="\/blog\/entry-4"[^]*?<\/details>/);
+  assert.match(boundary, /Last week<[^]*?href="\/blog\/entry-6"[^]*?<\/details>/);
 });
 
 test('new guide list and article list leave retired routes out and do not revive external picks', () => {

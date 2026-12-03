@@ -8,6 +8,10 @@
  * meta_description, body (Markdown). Include a source/video link in body.
  * Never invent personal experiences, client examples or quotations.
  */
+// Reddit Hal: set this to one published slug to pin its card first. Clear to unpin.
+// Keep the response evidence in the private Reddit queue; use the normal release PR.
+export const PINNED_POST_SLUG = '';
+
 export const PUBLISHED_POSTS = [
   {
     slug: 'steer-interviewer-shaky-topics-19tdybprjp337',
