@@ -194,8 +194,9 @@ test('index page renders the archive without reviving retired picks and recent r
   const cards = html.match(/class="pick-card"/g) || [];
   assert.equal(cards.length, 0, 'retired picks returned to the index');
   assert.ok(!html.includes('class="recent-card"'), 'retired recent rows returned to the index');
-  const links = html.match(/href="\/blog\/[a-z0-9-]+"/g) || [];
-  assert.equal(links.length, posts.posts.length, 'archive must link every supplied post');
+  for (const post of posts.posts) {
+    assert.ok(html.includes(`href="/blog/${post.slug}"`), 'missing archive link: ' + post.slug);
+  }
   assert.ok(!html.includes('metcalf-blog-scraper'), 'client-side fetch left behind');
 });
 
@@ -261,7 +262,7 @@ test('sitemap lists the index and every post', () => {
   assert.ok(xml.includes('<loc>https://metcalfsearch.com/blog</loc>'));
   assert.ok(xml.includes('<loc>https://metcalfsearch.com/blog/' + posts.posts[0].slug + '</loc>'));
   assert.ok(xml.includes('<lastmod>2026-09-04</lastmod>'));
-  assert.equal((xml.match(/<url>/g) || []).length, posts.posts.length + 1);
+  assert.equal((xml.match(/<url>/g) || []).length, posts.posts.length + 2);
   assert.ok(!xml.includes('undefined'));
 });
 
@@ -482,7 +483,7 @@ test('sitemap drops hostile slugs and escapes what it keeps', () => {
   assert.ok(!xml.includes('<script'), 'script tag in sitemap');
   assert.ok(!xml.includes('/blog/../'), 'traversal in sitemap');
   assert.ok(xml.includes('<loc>https://metcalfsearch.com/blog/good-post</loc>'));
-  assert.equal((xml.match(/<url>/g) || []).length, 2);
+  assert.equal((xml.match(/<url>/g) || []).length, 3);
 });
 
 test('index page survives a wholly hostile API payload', () => {

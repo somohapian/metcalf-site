@@ -405,23 +405,37 @@ export const AUDIENCES = new Map([
   ['recruiters', 'Recruiters']
 ]);
 
-function audienceLink(key, current = '') {
-  const label = AUDIENCES.get(key);
-  if (!label) return '';
-  const selected = key === current ? ' aria-current="page"' : '';
-  return `<a class="audience-link audience-${key}" href="/blog/for/${key}"${selected}>${label}</a>`;
+const COLLECTIONS = new Map([...AUDIENCES, ['guides', 'Guides']]);
+
+function collectionPath(key) {
+  return key === 'guides' ? '/blog/guides' : '/blog/for/' + key;
 }
 
-function audienceNav(current) {
-  const links = Array.from(AUDIENCES.keys(), key => audienceLink(key, current));
-  return '<nav class="audience-nav" aria-label="Browse by audience">' + links.join('') + '</nav>';
+function matchesCollection(post, key) {
+  return key === 'guides' ? post.format === 'how-to' : post.audience === key;
+}
+
+function tagLink(key, current = '') {
+  const label = COLLECTIONS.get(key);
+  if (!label) return '';
+  const selected = key === current ? ' aria-current="page"' : '';
+  return `<a class="audience-link audience-${key}" href="${collectionPath(key)}"${selected}>${label}</a>`;
+}
+
+function postTags(post) {
+  return tagLink(post.audience) + (post.format === 'how-to' ? tagLink('guides') : '');
+}
+
+function collectionNav(current) {
+  const links = Array.from(COLLECTIONS.keys(), key => tagLink(key, current));
+  return '<nav class="audience-nav" aria-label="Browse blog collections">' + links.join('') + '</nav>';
 }
 
 function articleCard(post, pinnedSlug) {
   const date = postDate(post);
   const excerpt = truncate(cleanInline(post.excerpt || post.meta_description || post.intro_paragraph || ''), 175);
   const pinned = post.slug === pinnedSlug ? '<span class="pin-label">Pinned</span>' : '';
-  return '<li><article class="blog-card"><div class="card-byline">' + audienceLink(post.audience) + pinned +
+  return '<li><article class="blog-card"><div class="card-byline">' + postTags(post) + pinned +
     (date ? `<time datetime="${date}">${formatDate(date)}</time>` : '') +
     `</div><h3>${articleLink(post)}</h3>` + (excerpt ? `<p>${escapeHtml(excerpt)}</p>` : '') + '</article></li>';
 }
@@ -636,7 +650,7 @@ export function renderIndexPage(templateHtml, data) {
   html = replaceRegion(html, 'RECENT_WEEKLY',
     renderRecent(info.weekly || [], 'No weekly roundups in the last thirty days.'));
   const archive = renderArchive(info.archive || [], undefined, info.pinnedSlug);
-  html = replaceRegion(html, 'ARCHIVE', (archive ? '<h2>Hiring conversations</h2>' : '') + audienceNav() + archive);
+  html = replaceRegion(html, 'ARCHIVE', (archive ? '<h2>Hiring conversations</h2>' : '') + collectionNav() + archive);
   return html;
 }
 
@@ -688,22 +702,35 @@ function editorialHead(template, pageTitle, description, url, type) {
   return head;
 }
 
-export function renderAudiencePage(template, key, posts) {
-  const label = AUDIENCES.get(key);
-  const title = `Hiring conversations for ${label.toLowerCase()}`;
-  const url = `${SITE}/blog/for/${key}`;
-  const description = `Browse Jay Metcalf’s answers to hiring questions for ${label.toLowerCase()}.`;
+export function renderCollectionPage(template, key, posts) {
+  const label = COLLECTIONS.get(key);
+  const guides = key === 'guides';
+  const title = guides ? 'Guides' : `Hiring conversations for ${label.toLowerCase()}`;
+  const url = SITE + collectionPath(key);
+  const description = guides ? 'Find hiring guides, role-specific examples and Jay Metcalf’s answers to practical questions about hiring and interviewing.' : `Browse Jay Metcalf’s answers to hiring questions for ${label.toLowerCase()}.`;
   let head = editorialHead(template, title + ' | Metcalf Search', description, url, 'website');
   const schema = jsonLd({ '@context': 'https://schema.org', '@type': 'CollectionPage', name: title, url, description });
   head = head.replace('</head>', schema + '\n</head>');
-  const articles = posts.filter(post => post.audience === key && safeSlug(post.slug) && !isRetired(post.slug))
+  const articles = posts.filter(post => matchesCollection(post, key) && safeSlug(post.slug) && !isRetired(post.slug))
     .sort((a, b) => postDate(b).localeCompare(postDate(a)));
-  const listing = articles.length ? archiveLinks(articles) :
-    '<p>No conversations for ' + label.toLowerCase() + ' have been published yet.</p>';
+  let listing;
+  if (guides) {
+    // Reuse the permanent guides as authored on the blog landing page.
+    const permanent = template.match(/<section aria-labelledby="blog-guides-heading">[\s\S]*?<\/section>/)?.[0] || '';
+    const questions = articles.length ? '<section><h2>How-to posts</h2>' + archiveLinks(articles) + '</section>' : '';
+    listing = '<div class="guide-collection">' + questions + permanent +
+      '<section><h2>Running your own search</h2><ul class="archive-list">' +
+      '<li><a href="/hire-without-a-placement-fee">How to hire without paying a placement fee</a></li>' +
+      '<li><a href="/hiring-cost-worksheet">Hiring cost worksheet</a></li>' +
+      '<li><a href="/stack-field-guide">The STACK Method field guide</a></li></ul></section></div>';
+  } else {
+    listing = articles.length ? archiveLinks(articles) :
+      '<p>No conversations for ' + label.toLowerCase() + ' have been published yet.</p>';
+  }
   const main = '<main id="main-content" tabindex="-1"><section class="page-hero blog-index-hero">' +
     '<a class="guides-jump" href="/blog">← All hiring conversations</a>' +
-    `<h1>${title}</h1></section><div class="blog-index">${audienceNav(key)}${listing}</div></main>`;
-  return { empty: !articles.length, html: head + '<body><a class="skip-link" href="#main-content">Skip to main content</a>' +
+    `<h1>${title}</h1></section><div class="blog-index">${collectionNav(key)}${listing}</div></main>`;
+  return { empty: !guides && !articles.length, html: head + '<body><a class="skip-link" href="#main-content">Skip to main content</a>' +
     navOf(template) + main + footerOf(template) + tailOf(template) + '</body></html>' };
 }
 
@@ -772,7 +799,7 @@ export function renderPostPage(templateHtml, post) {
   const eyebrow = [label, eyebrowDate].filter(Boolean).map(escapeHtml).join(' &middot; ');
   const hero = '<section class="page-hero">\n' +
     (eyebrow ? `<div class="eyebrow">${eyebrow}</div>\n` : '') +
-    `<h1>${escapeHtml(title)}</h1>${audienceLink(data.audience)}\n</section>`;
+    `<h1>${escapeHtml(title)}</h1>${postTags(data)}\n</section>`;
   const prose = `<div class="prose">\n${body}\n` +
     '<p><a href="/blog">Back to all posts</a></p>\n' +
     '<p>Need hiring help? Read how <a href="/fractional-recruiting">fractional recruiting</a> works, or <a href="/contact">start a conversation</a>.</p>\n' +
@@ -789,9 +816,9 @@ export function renderSitemap(posts) {
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
     `  <url><loc>${SITE}/blog</loc><changefreq>daily</changefreq><priority>0.8</priority></url>`];
   const published = Array.isArray(posts) ? posts : [];
-  for (const key of AUDIENCES.keys()) {
-    if (published.some(post => post && post.audience === key && safeSlug(post.slug) && !isRetired(post.slug))) {
-      lines.push(`  <url><loc>${SITE}/blog/for/${key}</loc></url>`);
+  for (const key of COLLECTIONS.keys()) {
+    if (key === 'guides' || published.some(post => post && matchesCollection(post, key) && safeSlug(post.slug) && !isRetired(post.slug))) {
+      lines.push(`  <url><loc>${SITE}${collectionPath(key)}</loc></url>`);
     }
   }
   const seen = new Set();
