@@ -399,11 +399,29 @@ function postDate(post) {
   return isoDate(post.published_at || post.week_of_date);
 }
 
+export const AUDIENCES = new Map([
+  ['candidates', 'Candidates'],
+  ['companies', 'Companies'],
+  ['recruiters', 'Recruiters']
+]);
+
+function audienceLink(key, current = '') {
+  const label = AUDIENCES.get(key);
+  if (!label) return '';
+  const selected = key === current ? ' aria-current="page"' : '';
+  return `<a class="audience-link audience-${key}" href="/blog/for/${key}"${selected}>${label}</a>`;
+}
+
+function audienceNav(current) {
+  const links = Array.from(AUDIENCES.keys(), key => audienceLink(key, current));
+  return '<nav class="audience-nav" aria-label="Browse by audience">' + links.join('') + '</nav>';
+}
+
 function articleCard(post, pinnedSlug) {
   const date = postDate(post);
   const excerpt = truncate(cleanInline(post.excerpt || post.meta_description || post.intro_paragraph || ''), 175);
   const pinned = post.slug === pinnedSlug ? '<span class="pin-label">Pinned</span>' : '';
-  return '<li><article class="blog-card"><div class="card-byline">' + pinned +
+  return '<li><article class="blog-card"><div class="card-byline">' + audienceLink(post.audience) + pinned +
     (date ? `<time datetime="${date}">${formatDate(date)}</time>` : '') +
     `</div><h3>${articleLink(post)}</h3>` + (excerpt ? `<p>${escapeHtml(excerpt)}</p>` : '') + '</article></li>';
 }
@@ -618,7 +636,7 @@ export function renderIndexPage(templateHtml, data) {
   html = replaceRegion(html, 'RECENT_WEEKLY',
     renderRecent(info.weekly || [], 'No weekly roundups in the last thirty days.'));
   const archive = renderArchive(info.archive || [], undefined, info.pinnedSlug);
-  html = replaceRegion(html, 'ARCHIVE', archive ? '<h2>Hiring conversations</h2>' + archive : '');
+  html = replaceRegion(html, 'ARCHIVE', (archive ? '<h2>Hiring conversations</h2>' : '') + audienceNav() + archive);
   return html;
 }
 
@@ -648,6 +666,47 @@ export function postDescription(post) {
   return sentence ? sentence[0] : "Hiring news and practical perspective from Metcalf Search. Read the full article and explore our guides for small-business owners and hiring managers.";
 }
 
+function editorialHead(template, pageTitle, description, url, type) {
+  let head = headOf(template);
+  head = setTag(head, /(<title>)[\s\S]*?(<\/title>)/i, escapeHtml(pageTitle));
+  head = setMetaContent(head, 'name', 'description', description);
+  head = setMetaContent(head, 'property', 'og:title', pageTitle);
+  head = setMetaContent(head, 'property', 'og:description', description);
+  head = setMetaContent(head, 'property', 'og:url', url);
+  head = setMetaContent(head, 'name', 'twitter:title', pageTitle);
+  head = setMetaContent(head, 'name', 'twitter:description', description);
+  head = setMetaContent(head, 'property', 'og:type', type);
+  head = setTag(head, /(<link rel="canonical" href=")[^"]*(">)/i, escapeHtml(url));
+
+  // Drop the index-level Blog and BreadcrumbList blocks, keep Organization,
+  // LocalBusiness and WebSite, then add the post's own schema.
+  head = head.replace(/<script type="application\/ld\+json">([\s\S]*?)<\/script>\n?/g, (match, body) => {
+    if (body.includes('"Blog"') || body.includes('CollectionPage') || body.includes('BreadcrumbList')) return '';
+    return match;
+  });
+
+  return head;
+}
+
+export function renderAudiencePage(template, key, posts) {
+  const label = AUDIENCES.get(key);
+  const title = `Hiring conversations for ${label.toLowerCase()}`;
+  const url = `${SITE}/blog/for/${key}`;
+  const description = `Browse Jay Metcalf’s answers to hiring questions for ${label.toLowerCase()}.`;
+  let head = editorialHead(template, title + ' | Metcalf Search', description, url, 'website');
+  const schema = jsonLd({ '@context': 'https://schema.org', '@type': 'CollectionPage', name: title, url, description });
+  head = head.replace('</head>', schema + '\n</head>');
+  const articles = posts.filter(post => post.audience === key && safeSlug(post.slug) && !isRetired(post.slug))
+    .sort((a, b) => postDate(b).localeCompare(postDate(a)));
+  const listing = articles.length ? archiveLinks(articles) :
+    '<p>No conversations for ' + label.toLowerCase() + ' have been published yet.</p>';
+  const main = '<main id="main-content" tabindex="-1"><section class="page-hero blog-index-hero">' +
+    '<a class="guides-jump" href="/blog">← All hiring conversations</a>' +
+    `<h1>${title}</h1></section><div class="blog-index">${audienceNav(key)}${listing}</div></main>`;
+  return { empty: !articles.length, html: head + '<body><a class="skip-link" href="#main-content">Skip to main content</a>' +
+    navOf(template) + main + footerOf(template) + tailOf(template) + '</body></html>' };
+}
+
 export function renderPostPage(templateHtml, post) {
   const template = String(templateHtml || '');
   const data = post || {};
@@ -664,23 +723,7 @@ export function renderPostPage(templateHtml, post) {
   // A complete title is more useful than an authored mid-thought ellipsis.
   if (pageTitle.length > 62) pageTitle = metadataTitle;
 
-  let head = headOf(template);
-  head = setTag(head, /(<title>)[\s\S]*?(<\/title>)/i, escapeHtml(pageTitle));
-  head = setMetaContent(head, 'name', 'description', description);
-  head = setMetaContent(head, 'property', 'og:title', pageTitle);
-  head = setMetaContent(head, 'property', 'og:description', description);
-  head = setMetaContent(head, 'property', 'og:url', url);
-  head = setMetaContent(head, 'name', 'twitter:title', pageTitle);
-  head = setMetaContent(head, 'name', 'twitter:description', description);
-  head = setTag(head, /(<meta property="og:type" content=")[^"]*(">)/i, 'article');
-  head = setTag(head, /(<link rel="canonical" href=")[^"]*(">)/i, escapeHtml(url));
-
-  // Drop the index-level Blog and BreadcrumbList blocks, keep Organization,
-  // LocalBusiness and WebSite, then add the post's own schema.
-  head = head.replace(/<script type="application\/ld\+json">([\s\S]*?)<\/script>\n?/g, (match, body) => {
-    if (body.includes('"Blog"') || body.includes('CollectionPage') || body.includes('BreadcrumbList')) return '';
-    return match;
-  });
+  let head = editorialHead(template, pageTitle, description, url, 'article');
 
   const article = jsonLd({
     '@context': 'https://schema.org',
@@ -729,7 +772,7 @@ export function renderPostPage(templateHtml, post) {
   const eyebrow = [label, eyebrowDate].filter(Boolean).map(escapeHtml).join(' &middot; ');
   const hero = '<section class="page-hero">\n' +
     (eyebrow ? `<div class="eyebrow">${eyebrow}</div>\n` : '') +
-    `<h1>${escapeHtml(title)}</h1>\n</section>`;
+    `<h1>${escapeHtml(title)}</h1>${audienceLink(data.audience)}\n</section>`;
   const prose = `<div class="prose">\n${body}\n` +
     '<p><a href="/blog">Back to all posts</a></p>\n' +
     '<p>Need hiring help? Read how <a href="/fractional-recruiting">fractional recruiting</a> works, or <a href="/contact">start a conversation</a>.</p>\n' +
@@ -745,8 +788,14 @@ export function renderSitemap(posts) {
   const lines = ['<?xml version="1.0" encoding="UTF-8"?>',
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
     `  <url><loc>${SITE}/blog</loc><changefreq>daily</changefreq><priority>0.8</priority></url>`];
+  const published = Array.isArray(posts) ? posts : [];
+  for (const key of AUDIENCES.keys()) {
+    if (published.some(post => post && post.audience === key && safeSlug(post.slug) && !isRetired(post.slug))) {
+      lines.push(`  <url><loc>${SITE}/blog/for/${key}</loc></url>`);
+    }
+  }
   const seen = new Set();
-  for (const post of (Array.isArray(posts) ? posts : [])) {
+  for (const post of published) {
     if (!post || !post.slug || seen.has(post.slug)) continue;
     seen.add(post.slug);
     const slug = safeSlug(post.slug);

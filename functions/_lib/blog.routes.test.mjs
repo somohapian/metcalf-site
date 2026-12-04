@@ -3,6 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { onRequestGet as getPost } from '../blog/[slug].js';
+import { onRequestGet as getAudience } from '../blog/for/[audience].js';
 import { onRequestGet as getIndex } from '../blog/index.js';
 import { onRequestGet as getSitemap } from '../blog/sitemap.xml.js';
 import { RETIRED_SLUGS, SECURITY_HEADERS } from './blog.js';
@@ -54,7 +55,7 @@ test('empty approved list keeps all five guides and removes all article listings
   assert.equal((html.match(/<li><div><h3><a href="\/(?:source|talk|assess|close|keep)"/g) || []).length, 5);
   for (const guide of ['source', 'talk', 'assess', 'close', 'keep']) assert.ok(html.includes(`href="/${guide}"`));
   assert.ok(!html.includes('<!--BLOG:'));
-  assert.ok(!/href="\/blog\/[^"#]+"/.test(html));
+  assert.ok(!/href="\/blog\/(?!for\/)[^"#]+"/.test(html));
   assert.ok(!html.includes('Published articles'));
   assert.ok(!html.includes('<ul class="blog-post-list">'));
   const sitemap = await getSitemap();
@@ -162,4 +163,29 @@ test('/legacy-explainer returns 410 with the 404 page body', async (t) => {
   assert.equal(response.status, 410);
   assert.equal(response.headers.get('x-robots-tag'), 'noindex');
   assert.equal(await response.text(), notFound);
+});
+
+test('audience pages include every matching publication with distinct canonical URLs', async () => {
+  for (let i = 0; i < 7; i++) {
+    PUBLISHED_POSTS.push({ ...futurePost, slug: 'sample-' + i, audience: i === 6 ? 'recruiters' : 'candidates' });
+  }
+  const load = (audience) => getAudience({ ...context('for/' + audience), params: { audience } });
+  const response = await load('candidates');
+  assertSecurityHeaders(response);
+  const html = await response.text();
+  assert.match(html, /<link rel="canonical" href="https:\/\/metcalfsearch.com\/blog\/for\/candidates">/);
+  for (let i = 0; i < 6; i++) assert.ok(html.includes('href="/blog/sample-' + i + '"'));
+  assert.ok(!html.includes('href="/blog/sample-6"'));
+  assert.equal(response.headers.get('x-robots-tag'), null);
+  const empty = await load('companies');
+  assert.equal(empty.status, 200);
+  assert.equal(empty.headers.get('x-robots-tag'), 'noindex');
+  assert.match(await empty.text(), /No conversations for companies/);
+  assert.equal((await load('unknown')).status, 404);
+  const sitemap = await (await getSitemap()).text();
+  assert.ok(sitemap.includes('/for/candidates</loc>') && !sitemap.includes('/for/companies</loc>'));
+});
+
+test('each real publication has one supported audience', () => {
+  for (const post of publishedPosts) assert.ok(['candidates', 'companies', 'recruiters'].includes(post.audience), post.slug);
 });
