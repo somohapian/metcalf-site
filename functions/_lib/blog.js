@@ -405,14 +405,14 @@ export const AUDIENCES = new Map([
   ['recruiters', 'Recruiters']
 ]);
 
-const COLLECTIONS = new Map([...AUDIENCES, ['how-to', 'How-to']]);
+const COLLECTIONS = new Map([...AUDIENCES, ['guides', 'Guides']]);
 
 function collectionPath(key) {
-  return key === 'how-to' ? '/blog/how-to' : '/blog/for/' + key;
+  return key === 'guides' ? '/blog/guides' : '/blog/for/' + key;
 }
 
 function matchesCollection(post, key) {
-  return key === 'how-to' ? post.format === key : post.audience === key;
+  return key === 'guides' ? post.format === 'how-to' : post.audience === key;
 }
 
 function tagLink(key, current = '') {
@@ -423,7 +423,7 @@ function tagLink(key, current = '') {
 }
 
 function postTags(post) {
-  return tagLink(post.audience) + (post.format === 'how-to' ? tagLink('how-to') : '');
+  return tagLink(post.audience) + (post.format === 'how-to' ? tagLink('guides') : '');
 }
 
 function collectionNav(current) {
@@ -704,21 +704,33 @@ function editorialHead(template, pageTitle, description, url, type) {
 
 export function renderCollectionPage(template, key, posts) {
   const label = COLLECTIONS.get(key);
-  const howTo = key === 'how-to';
-  const title = howTo ? 'Hiring how-tos' : `Hiring conversations for ${label.toLowerCase()}`;
+  const guides = key === 'guides';
+  const title = guides ? 'Guides' : `Hiring conversations for ${label.toLowerCase()}`;
   const url = SITE + collectionPath(key);
-  const description = howTo ? "How Jay Metcalf tackles specific problems in hiring, interviewing and recruiting." : `Browse Jay Metcalf’s answers to hiring questions for ${label.toLowerCase()}.`;
+  const description = guides ? 'Find hiring guides, role-specific examples and Jay Metcalf’s answers to practical questions about hiring and interviewing.' : `Browse Jay Metcalf’s answers to hiring questions for ${label.toLowerCase()}.`;
   let head = editorialHead(template, title + ' | Metcalf Search', description, url, 'website');
   const schema = jsonLd({ '@context': 'https://schema.org', '@type': 'CollectionPage', name: title, url, description });
   head = head.replace('</head>', schema + '\n</head>');
   const articles = posts.filter(post => matchesCollection(post, key) && safeSlug(post.slug) && !isRetired(post.slug))
     .sort((a, b) => postDate(b).localeCompare(postDate(a)));
-  const listing = articles.length ? archiveLinks(articles) :
-    (howTo ? '<p>No how-tos have been published yet.</p>' : '<p>No conversations for ' + label.toLowerCase() + ' have been published yet.</p>');
+  let listing;
+  if (guides) {
+    // Reuse the permanent guides as authored on the blog landing page.
+    const permanent = template.match(/<section aria-labelledby="blog-guides-heading">[\s\S]*?<\/section>/)?.[0] || '';
+    const questions = articles.length ? '<section><h2>How-to posts</h2>' + archiveLinks(articles) + '</section>' : '';
+    listing = '<div class="guide-collection">' + questions + permanent +
+      '<section><h2>Running your own search</h2><ul class="archive-list">' +
+      '<li><a href="/hire-without-a-placement-fee">How to hire without paying a placement fee</a></li>' +
+      '<li><a href="/hiring-cost-worksheet">Hiring cost worksheet</a></li>' +
+      '<li><a href="/stack-field-guide">The STACK Method field guide</a></li></ul></section></div>';
+  } else {
+    listing = articles.length ? archiveLinks(articles) :
+      '<p>No conversations for ' + label.toLowerCase() + ' have been published yet.</p>';
+  }
   const main = '<main id="main-content" tabindex="-1"><section class="page-hero blog-index-hero">' +
     '<a class="guides-jump" href="/blog">← All hiring conversations</a>' +
     `<h1>${title}</h1></section><div class="blog-index">${collectionNav(key)}${listing}</div></main>`;
-  return { empty: !articles.length, html: head + '<body><a class="skip-link" href="#main-content">Skip to main content</a>' +
+  return { empty: !guides && !articles.length, html: head + '<body><a class="skip-link" href="#main-content">Skip to main content</a>' +
     navOf(template) + main + footerOf(template) + tailOf(template) + '</body></html>' };
 }
 
@@ -805,7 +817,7 @@ export function renderSitemap(posts) {
     `  <url><loc>${SITE}/blog</loc><changefreq>daily</changefreq><priority>0.8</priority></url>`];
   const published = Array.isArray(posts) ? posts : [];
   for (const key of COLLECTIONS.keys()) {
-    if (published.some(post => post && matchesCollection(post, key) && safeSlug(post.slug) && !isRetired(post.slug))) {
+    if (key === 'guides' || published.some(post => post && matchesCollection(post, key) && safeSlug(post.slug) && !isRetired(post.slug))) {
       lines.push(`  <url><loc>${SITE}${collectionPath(key)}</loc></url>`);
     }
   }

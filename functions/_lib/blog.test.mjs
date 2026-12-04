@@ -262,7 +262,7 @@ test('sitemap lists the index and every post', () => {
   assert.ok(xml.includes('<loc>https://metcalfsearch.com/blog</loc>'));
   assert.ok(xml.includes('<loc>https://metcalfsearch.com/blog/' + posts.posts[0].slug + '</loc>'));
   assert.ok(xml.includes('<lastmod>2026-09-04</lastmod>'));
-  assert.equal((xml.match(/<url>/g) || []).length, posts.posts.length + 1);
+  assert.equal((xml.match(/<url>/g) || []).length, posts.posts.length + 2);
   assert.ok(!xml.includes('undefined'));
 });
 
@@ -483,7 +483,7 @@ test('sitemap drops hostile slugs and escapes what it keeps', () => {
   assert.ok(!xml.includes('<script'), 'script tag in sitemap');
   assert.ok(!xml.includes('/blog/../'), 'traversal in sitemap');
   assert.ok(xml.includes('<loc>https://metcalfsearch.com/blog/good-post</loc>'));
-  assert.equal((xml.match(/<url>/g) || []).length, 2);
+  assert.equal((xml.match(/<url>/g) || []).length, 3);
 });
 
 test('index page survives a wholly hostile API payload', () => {

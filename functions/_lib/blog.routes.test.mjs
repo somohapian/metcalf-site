@@ -55,14 +55,14 @@ test('empty approved list keeps all five guides and removes all article listings
   assert.equal((html.match(/<li><div><h3><a href="\/(?:source|talk|assess|close|keep)"/g) || []).length, 5);
   for (const guide of ['source', 'talk', 'assess', 'close', 'keep']) assert.ok(html.includes(`href="/${guide}"`));
   assert.ok(!html.includes('<!--BLOG:'));
-  assert.ok(!/href="\/blog\/(?!for\/|how-to")[^"#]+"/.test(html));
+  assert.ok(!/href="\/blog\/(?!for\/|guides")[^"#]+"/.test(html));
   assert.ok(!html.includes('Published articles'));
   assert.ok(!html.includes('<ul class="blog-post-list">'));
   const sitemap = await getSitemap();
   assertSecurityHeaders(sitemap);
   assert.match(sitemap.headers.get('content-type'), /application\/xml/);
   const xml = await sitemap.text();
-  assert.equal((xml.match(/<url>/g) || []).length, 1);
+  assert.equal((xml.match(/<url>/g) || []).length, 2);
   assert.ok(xml.includes('<loc>https://metcalfsearch.com/blog</loc>'));
 });
 
@@ -193,17 +193,20 @@ test('each real publication has one supported audience', () => {
 test('a how-to appears in both its format and audience collections', async () => {
   PUBLISHED_POSTS.push({ ...futurePost, audience: 'companies', format: 'how-to' },
     { ...futurePost, slug: 'conversation', audience: 'companies' });
-  const response = await getPost(context('how-to'));
+  const response = await getPost(context('guides'));
   assertSecurityHeaders(response);
   assert.equal(response.status, 200);
   const html = await response.text();
-  assert.ok(html.includes('href="https://metcalfsearch.com/blog/how-to"'));
-  assert.ok(html.includes('href="/blog/how-to" aria-current="page"'));
+  assert.ok(html.includes('href="https://metcalfsearch.com/blog/guides"'));
+  for (const path of ['/source', '/talk', '/assess', '/close', '/keep', '/hire-without-a-placement-fee']) {
+    assert.ok(html.slice(html.indexOf('<main'), html.indexOf('</main>')).includes('href="' + path + '"'), path);
+  }
+  assert.ok(html.includes('href="/blog/guides" aria-current="page"'));
   assert.ok(html.includes('href="/blog/reviewed-hiring-guide"'));
   assert.ok(!html.includes('href="/blog/conversation"'));
   const audience = await getAudience({ ...context('for/companies'), params: { audience: 'companies' } });
   assert.ok((await audience.text()).includes('href="/blog/reviewed-hiring-guide"'));
   const post = await (await getPost(context(futurePost.slug))).text();
-  assert.match(post, /href="\/blog\/for\/companies">Companies<\/a><a[^>]+href="\/blog\/how-to">How-to/);
-  assert.ok((await (await getSitemap()).text()).includes('/blog/how-to</loc>'));
+  assert.match(post, /href="\/blog\/for\/companies">Companies<\/a><a[^>]+href="\/blog\/guides">Guides/);
+  assert.ok((await (await getSitemap()).text()).includes('/blog/guides</loc>'));
 });
