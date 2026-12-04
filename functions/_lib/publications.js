@@ -5,7 +5,7 @@
  * require Jay's review before adding a complete record here.
  *
  * Record fields: slug, title, author ('jay'), published_at (YYYY-MM-DD),
- * meta_description, body (Markdown). Include a source/video link in body.
+ * audience ('candidates', 'companies' or 'recruiters'), meta_description, body (Markdown). Include a source/video link in body.
  * Never invent personal experiences, client examples or quotations.
  */
 // Reddit Hal: set this to one published slug to pin its card first. Clear to unpin.
@@ -16,6 +16,7 @@ export const PUBLISHED_POSTS = [
   {
     slug: 'steer-interviewer-shaky-topics-19tdybprjp337',
     title: 'How do you STEER an interviewer away from shaky topics?',
+    audience: 'candidates',
     author: 'jay',
     published_at: '2026-11-30',
     meta_description: 'Have one decision and a specific result ready, and lean into the origin story rather than cramming the old project.',
@@ -34,6 +35,7 @@ I wouldn’t spend the next few days cramming the architecture. I’d have one d
   {
     slug: 'finally-got-job-offer-recruiting-experiences-19tfqlh8ytsv8',
     title: 'Finally got a job offer. These are my recruiting experiences throughout almost a year of unemployment.',
+    audience: 'candidates',
     author: 'jay',
     published_at: '2026-12-01',
     meta_description: 'Jay congratulates a job seeker after a rough search and argues recruiters should have basic licensing and shared standards.',
@@ -52,6 +54,7 @@ Second - I'm sorry you had such a tough journey. I really think there should be 
   {
     slug: 'vp-hiring-manager-another-week-or-so-19tjimmaggk6b',
     title: 'VP/Hiring manager asked for “another week or so” after my interview and follow-up. How would you read her reply?',
+    audience: 'candidates',
     author: 'jay',
     published_at: '2026-12-03',
     meta_description: 'Jay says the extra week is either an honest delay or stalling for another candidate, so stay professional and set a specific follow-up cadence.',
