@@ -77,5 +77,30 @@ GOOD LUCK FELLOW INTERNET DENIZEN!
 [Read Jay's reply on Reddit](https://www.reddit.com/r/interviews/comments/1yb8ot5/vphiring_manager_asked_for_another_week_or_so/19tjimmaggk6b/)
 
 [Read the original post and full discussion](https://www.reddit.com/r/interviews/comments/1yb8ot5/vphiring_manager_asked_for_another_week_or_so/)`
+  },
+  {
+    slug: 'contract-to-perm-exec-search-transition-19tl9fe2y13eq',
+    title: 'Contract to Perm/Exec Search transition - any tips?',
+    audience: 'recruiters',
+    author: 'jay',
+    published_at: '2026-12-04',
+    meta_description: 'Executive search is a long game, so pick a niche and show up there long term.',
+    body: `Context: The poster is a recruiter with seven years in contract staffing who has joined an agency placing software engineers at up to $350k. They find themselves still thinking "who can I find today" instead of "who do I already know," and ask how others made the shift.
+
+Jay's reply in r/recruiting
+
+I've worked internal, staffing, exec search.
+
+Staffing is more grind for speed. Relationships form, but they're almost secondary.
+
+Executive search is a long game - you can work it like staffing, starting new on every search, but that's hard mode. The magic happens when you grab a niche and show up there long term. You get to the point where you know where the managers are and where they and their people move. One of my first recruiting managers used to say, "We work with every company, it's just some are sources and some are destinations" - and what he meant was we know the market inside and out.
+
+Show up, in person if you can.
+
+Anyhow, good luck OP.
+
+[Read Jay's reply on Reddit](https://www.reddit.com/r/recruiting/comments/1yc98wb/contract_to_permexec_search_transition_any_tips/19tl9fe2y13eq/)
+
+[Read the original post and full discussion](https://www.reddit.com/r/recruiting/comments/1yc98wb/contract_to_permexec_search_transition_any_tips/)`
   }
 ];
