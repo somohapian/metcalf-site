@@ -6,6 +6,7 @@
  *
  * Record fields: slug, title, author ('jay'), published_at (YYYY-MM-DD),
  * audience ('candidates', 'companies' or 'recruiters'), meta_description, body (Markdown). Include a source/video link in body.
+ * Optional format: 'how-to' for a reply explaining how to solve a specific problem. Keep its audience.
  * Never invent personal experiences, client examples or quotations.
  */
 // Reddit Hal: set this to one published slug to pin its card first. Clear to unpin.
@@ -15,6 +16,7 @@ export const PINNED_POST_SLUG = '';
 export const PUBLISHED_POSTS = [
   {
     slug: 'steer-interviewer-shaky-topics-19tdybprjp337',
+    format: 'how-to',
     title: 'How do you STEER an interviewer away from shaky topics?',
     audience: 'candidates',
     author: 'jay',

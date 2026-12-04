@@ -194,8 +194,9 @@ test('index page renders the archive without reviving retired picks and recent r
   const cards = html.match(/class="pick-card"/g) || [];
   assert.equal(cards.length, 0, 'retired picks returned to the index');
   assert.ok(!html.includes('class="recent-card"'), 'retired recent rows returned to the index');
-  const links = html.match(/href="\/blog\/[a-z0-9-]+"/g) || [];
-  assert.equal(links.length, posts.posts.length, 'archive must link every supplied post');
+  for (const post of posts.posts) {
+    assert.ok(html.includes(`href="/blog/${post.slug}"`), 'missing archive link: ' + post.slug);
+  }
   assert.ok(!html.includes('metcalf-blog-scraper'), 'client-side fetch left behind');
 });
 

@@ -55,7 +55,7 @@ test('empty approved list keeps all five guides and removes all article listings
   assert.equal((html.match(/<li><div><h3><a href="\/(?:source|talk|assess|close|keep)"/g) || []).length, 5);
   for (const guide of ['source', 'talk', 'assess', 'close', 'keep']) assert.ok(html.includes(`href="/${guide}"`));
   assert.ok(!html.includes('<!--BLOG:'));
-  assert.ok(!/href="\/blog\/(?!for\/)[^"#]+"/.test(html));
+  assert.ok(!/href="\/blog\/(?!for\/|how-to")[^"#]+"/.test(html));
   assert.ok(!html.includes('Published articles'));
   assert.ok(!html.includes('<ul class="blog-post-list">'));
   const sitemap = await getSitemap();
@@ -188,4 +188,22 @@ test('audience pages include every matching publication with distinct canonical 
 
 test('each real publication has one supported audience', () => {
   for (const post of publishedPosts) assert.ok(['candidates', 'companies', 'recruiters'].includes(post.audience), post.slug);
+});
+
+test('a how-to appears in both its format and audience collections', async () => {
+  PUBLISHED_POSTS.push({ ...futurePost, audience: 'companies', format: 'how-to' },
+    { ...futurePost, slug: 'conversation', audience: 'companies' });
+  const response = await getPost(context('how-to'));
+  assertSecurityHeaders(response);
+  assert.equal(response.status, 200);
+  const html = await response.text();
+  assert.ok(html.includes('href="https://metcalfsearch.com/blog/how-to"'));
+  assert.ok(html.includes('href="/blog/how-to" aria-current="page"'));
+  assert.ok(html.includes('href="/blog/reviewed-hiring-guide"'));
+  assert.ok(!html.includes('href="/blog/conversation"'));
+  const audience = await getAudience({ ...context('for/companies'), params: { audience: 'companies' } });
+  assert.ok((await audience.text()).includes('href="/blog/reviewed-hiring-guide"'));
+  const post = await (await getPost(context(futurePost.slug))).text();
+  assert.match(post, /href="\/blog\/for\/companies">Companies<\/a><a[^>]+href="\/blog\/how-to">How-to/);
+  assert.ok((await (await getSitemap()).text()).includes('/blog/how-to</loc>'));
 });
