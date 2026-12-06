@@ -1,5 +1,56 @@
+# Metcalf Search: fractional recruiting for small businesses
+# Columbus and Central Ohio, and remote nationwide. Home of the STACK Method and Rosie.
+#
+# Content Signals Policy - https://contentsignals.org
+#   search:   building a search index and returning links and short excerpts.
+#   ai-input: taking this content to ground a generative answer (RAG, AI search).
+#   ai-train: training or fine-tuning models on this content.
+# A signal that is not stated neither grants nor restricts that use, so all
+# three are stated. Maximum visibility is deliberate.
+#
+# Machine-readable summary of this site: /llms.txt
+
 User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
+
+# Answer engines and AI assistants are welcome to read and cite this site.
+User-agent: GPTBot
+Allow: /
+User-agent: OAI-SearchBot
+Allow: /
+User-agent: ChatGPT-User
+Allow: /
+User-agent: ClaudeBot
+Allow: /
+User-agent: Claude-User
+Allow: /
+User-agent: Claude-SearchBot
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+User-agent: Perplexity-User
+Allow: /
+User-agent: Google-Extended
+Allow: /
+User-agent: Applebot-Extended
+Allow: /
+User-agent: meta-externalagent
+Allow: /
+User-agent: Bytespider
+Allow: /
+User-agent: cohere-ai
+Allow: /
+
+# Block PetalBot
+User-agent: PetalBot
+Disallow: /
+
+# Crawl delay for overly enthusiastic bots
+User-agent: dotbot
+Crawl-delay: 10
+User-agent: AhrefsBot
+Crawl-delay: 10
 
 Sitemap: https://metcalfsearch.com/sitemap.xml
 Sitemap: https://metcalfsearch.com/blog/sitemap.xml
