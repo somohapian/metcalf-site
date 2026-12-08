@@ -122,4 +122,21 @@ In fairness, 'fluent in Dutch' is also on our Swedish and Norwegian reqs. Consis
 
 [Read the original post and full discussion](https://www.reddit.com/r/recruitinghell/comments/1yf85dq/why_do_so_many_recruiters_believe_people_speak/)`
   },
+  {
+    slug: 'interviews-ask-about-gap-on-resume-19tsnsf60fu03',
+    title: 'Interviews that ask about gap on resume',
+    audience: 'candidates',
+    author: 'jay',
+    published_at: '2026-12-08',
+    meta_description: 'Jay says recruiters dwell on resume gaps because they are trying to figure out whether you got fired.',
+    body: `Context: The poster, a former manager who recently moved, had an agency pre-screening call that felt like a quiz about the dates on their resume and a gap in their work history, and asks whether that kind of questioning is normal.
+
+Jay's reply in r/recruitinghell
+
+They’re just trying to figure out if you got fired. That’s usually why they dwell on it.
+
+[Read Jay's reply on Reddit](https://www.reddit.com/r/recruitinghell/comments/1yef1zd/interviews_that_ask_about_gap_on_resume/19tsnsf60fu03/)
+
+[Read the original post and full discussion](https://www.reddit.com/r/recruitinghell/comments/1yef1zd/interviews_that_ask_about_gap_on_resume/)`
+  },
 ];
