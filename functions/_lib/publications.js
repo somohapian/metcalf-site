@@ -104,5 +104,22 @@ Anyhow, good luck OP.
 [Read Jay's reply on Reddit](https://www.reddit.com/r/recruiting/comments/1yc98wb/contract_to_permexec_search_transition_any_tips/19tl9fe2y13eq/)
 
 [Read the original post and full discussion](https://www.reddit.com/r/recruiting/comments/1yc98wb/contract_to_permexec_search_transition_any_tips/)`
-  }
+  },
+  {
+    slug: 'recruiters-believe-dutch-denmark-19tsll8uys0v5',
+    title: 'Why do so many recruiters believe people speak Dutch in Denmark?',
+    audience: 'candidates',
+    author: 'jay',
+    published_at: '2026-12-08',
+    meta_description: 'Jay jokes that \'fluent in Dutch\' is also on the Swedish and Norwegian reqs, so at least the mix-up is consistent.',
+    body: `Context: The poster keeps seeing US companies post jobs for the Danish market that require Dutch, and asks why so many recruiters mix up the two.
+
+Jay's reply in r/recruitinghell
+
+In fairness, 'fluent in Dutch' is also on our Swedish and Norwegian reqs. Consistency matters.
+
+[Read Jay's reply on Reddit](https://www.reddit.com/r/recruitinghell/comments/1yf85dq/why_do_so_many_recruiters_believe_people_speak/19tsll8uys0v5/)
+
+[Read the original post and full discussion](https://www.reddit.com/r/recruitinghell/comments/1yf85dq/why_do_so_many_recruiters_believe_people_speak/)`
+  },
 ];
