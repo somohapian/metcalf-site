@@ -139,4 +139,27 @@ They’re just trying to figure out if you got fired. That’s usually why they 
 
 [Read the original post and full discussion](https://www.reddit.com/r/recruitinghell/comments/1yef1zd/interviews_that_ask_about_gap_on_resume/)`
   },
+  {
+    slug: 'drunk-company-christmas-party-er-19ttpiztk2aoz',
+    title: 'Got extremely drunk at a company Christmas party and ended up in the ER – how badly could this affect my professional reputation?',
+    audience: 'candidates',
+    author: 'jay',
+    published_at: '2026-12-08',
+    meta_description: 'Jay\'s advice after a blackout at the office Christmas party: tell your manager and the office talker you\'re going to therapy, then actually go.',
+    body: `Context: The poster blacked out at their company Christmas party and ended up in the ER, and asks whether to bring it up with their manager and how badly it could hurt their professional reputation.
+
+Jay's reply in r/careerguidance
+
+You’re in a tough spot. Key context here- how long have you been there and has anything remotely similar happened before?
+
+Assuming you’ve been there a while and have relationships, I would consider telling your manager and a “sally talks too much” that you’ve decided to enter therapy to address any problems.
+
+Your manager is your line of communication to leadership. “sally talks too much” is already talking about you and she gets the message to the people gossiping.
+
+Then, do it. Go to therapy. And in the future, remember you have your whole life outside of the work Christmas party to drink. Don’t do it there.
+
+[Read Jay's reply on Reddit](https://www.reddit.com/r/careerguidance/comments/1yfg9n4/got_extremely_drunk_at_a_company_christmas_party/19ttpiztk2aoz/)
+
+[Read the original post and full discussion](https://www.reddit.com/r/careerguidance/comments/1yfg9n4/got_extremely_drunk_at_a_company_christmas_party/)`
+  },
 ];
