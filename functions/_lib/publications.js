@@ -179,4 +179,23 @@ I don’t know if I agree on that. If ya need money, make the money. You don’t
 
 [Read the original post and full discussion](https://www.reddit.com/r/recruitinghell/comments/1ygw01m/just_get_any_job_you_can_is_awful_advice_and_i/)`
   },
+  {
+    slug: 'recruiter-liquidated-damages-offer-19tw8jtx77ahs',
+    title: 'Can an employer charge you liquidated damages equal to 25% of your salary for refusing a job offer in a state with at-will employment?',
+    audience: 'candidates',
+    author: 'jay',
+    published_at: '2026-12-10',
+    meta_description: 'Jay calls a recruiter\'s 25% liquidated-damages clause psycho, suggests telling the end company\'s HR, and argues recruiting should be licensed.',
+    body: `Context: The poster got an offer letter from a recruiting agency, before any interview with the client company, saying they would owe liquidated damages of 25% of the salary if they signed and then didn't start, and asks whether that can be enforced in an at-will state.
+
+Jay's reply in r/recruitinghell
+
+That is psycho. Honestly, I would probably go direct to that end company’s HR to let them know what that recruiter is doing in their name.
+
+This is why the recruiting profession should be licensed. A shared concept of acceptable behavior.
+
+[Read Jay's reply on Reddit](https://www.reddit.com/r/recruitinghell/comments/1ygzy4v/can_an_employer_charge_you_liquidated_damages/19tw8jtx77ahs/)
+
+[Read the original post and full discussion](https://www.reddit.com/r/recruitinghell/comments/1ygzy4v/can_an_employer_charge_you_liquidated_damages/)`
+  },
 ];
