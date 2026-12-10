@@ -162,4 +162,21 @@ Then, do it. Go to therapy. And in the future, remember you have your whole life
 
 [Read the original post and full discussion](https://www.reddit.com/r/careerguidance/comments/1yfg9n4/got_extremely_drunk_at_a_company_christmas_party/)`
   },
+  {
+    slug: 'just-get-any-job-awful-advice-19tvy3o2l25cx',
+    title: '“Just get any job you can” is awful advice and I wish it’d stop being pushed',
+    audience: 'candidates',
+    author: 'jay',
+    published_at: '2026-12-10',
+    meta_description: 'Jay pushes back: if you need money, take the job, and you don\'t have to put every job on your resume.',
+    body: `Context: The poster argues that “just get any job you can” is bad advice, since even low-wage jobs are hard to land now and taking one can feel like a step backward on a resume.
+
+Jay's reply in r/recruitinghell
+
+I don’t know if I agree on that. If ya need money, make the money. You don’t have to put everything on your resume.
+
+[Read Jay's reply on Reddit](https://www.reddit.com/r/recruitinghell/comments/1ygw01m/just_get_any_job_you_can_is_awful_advice_and_i/19tvy3o2l25cx/)
+
+[Read the original post and full discussion](https://www.reddit.com/r/recruitinghell/comments/1ygw01m/just_get_any_job_you_can_is_awful_advice_and_i/)`
+  },
 ];
