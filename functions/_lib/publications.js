@@ -198,4 +198,23 @@ This is why the recruiting profession should be licensed. A shared concept of ac
 
 [Read the original post and full discussion](https://www.reddit.com/r/recruitinghell/comments/1ygzy4v/can_an_employer_charge_you_liquidated_damages/)`
   },
+  {
+    slug: 'recruiter-resign-before-background-check-19u6jic6numao',
+    title: 'Recruiter is telling me to put in my 2 weeks before background check clears & team won\'t budge on start date - what do I do? [US]',
+    audience: 'candidates',
+    author: 'jay',
+    published_at: '2026-12-16',
+    meta_description: 'Jay says resign only when you are comfortable, not when a recruiter pressures you, and notes a good employer will not rescind an offer because someone wants to give two weeks\' notice.',
+    body: `Context: The poster has an offer contingent on a background check that may take another week, with a January 4 start date, and the recruiter is pushing them to resign from their current job now instead of waiting for the check to clear.
+
+Jay's reply in r/careerguidance
+
+Both things can be true. You’re fine if there’s nothing on your background - BUT you should resign when YOU are comfortable and not when some jerk wants you to.
+
+I’ve never seen a good employer rescind an offer because someone wanted to give a 2-week notice. It would take longer than whatever that adds to your start date for them to replace you.
+
+[Read Jay's reply on Reddit](https://www.reddit.com/r/careerguidance/comments/1ylowbv/recruiter_is_telling_me_to_put_in_my_2_weeks/19u6jic6numao/)
+
+[Read the original post and full discussion](https://www.reddit.com/r/careerguidance/comments/1ylowbv/recruiter_is_telling_me_to_put_in_my_2_weeks/)`
+  },
 ];
