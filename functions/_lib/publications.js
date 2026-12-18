@@ -217,4 +217,25 @@ I’ve never seen a good employer rescind an offer because someone wanted to giv
 
 [Read the original post and full discussion](https://www.reddit.com/r/careerguidance/comments/1ylowbv/recruiter_is_telling_me_to_put_in_my_2_weeks/)`
   },
+  {
+    slug: 'reference-request-after-final-interview-19uafrau7plhh',
+    title: 'Reference request after final job interview.',
+    audience: 'candidates',
+    author: 'jay',
+    published_at: '2026-12-18',
+    meta_description: 'Jay says reference requests are usually a good sign, notes they can also mean a close decision between candidates or a specific concern, and suggests asking which reference types are preferred and making sure references are ready for the call.',
+    body: `Context: The poster's fiancé had a strong final interview for a help desk role, and the hiring manager just reached out for references even though the team said they had a few more interviews. They are asking whether others in a similar spot ended up getting the job.
+
+Jay's reply in r/interviews
+
+Hey! Congratulations on getting that far!
+
+References are usually a good sign. Sometimes, they can also mean it is close between a couple candidates or there’s a specific concern. It’s ok to ask if they have a preference on types of reference, for example supervisors vs coworkers, etc. It’s a good time to be helpful, meaning make sure they get the answers they need (another way to say that is make sure your references are watching for the call, if possible).
+
+Good luck and I hope he gets the job.
+
+[Read Jay's reply on Reddit](https://www.reddit.com/r/interviews/comments/1ynkpq3/reference_request_after_final_job_interview/19uafrau7plhh/)
+
+[Read the original post and full discussion](https://www.reddit.com/r/interviews/comments/1ynkpq3/reference_request_after_final_job_interview/)`
+  },
 ];
