@@ -238,4 +238,30 @@ Good luck and I hope he gets the job.
 
 [Read the original post and full discussion](https://www.reddit.com/r/interviews/comments/1ynkpq3/reference_request_after_final_job_interview/)`
   },
+  {
+    slug: 'first-hr-screen-graduation-salary-steps-19uag9gzqfsu9',
+    title: 'First full time job HR screening tomorrow, how should I discuss my graduation date and availability?',
+    audience: 'candidates',
+    format: 'how-to',
+    author: 'jay',
+    published_at: '2026-12-21',
+    meta_description: 'Jay suggests being direct about the graduation date if it comes up, saying the posted salary range is comfortable without naming a number unless pressed, and asking what the interview process looks like from here.',
+    body: `Context: A college senior graduating in spring 2027 has their first initial HR screening for a full-time entry-level role with a posted $65k–$75k range. They are asking how to handle their graduation date and availability, how to answer salary questions without giving a hard number, and whether to ask about interview rounds and timeline.
+
+Jay's reply in r/interviews
+
+To your question on the graduation date - they almost certainly understand it. College recruiters know to watch for that. If it does come up, just be direct about the date and what you’re able to do. Just don’t put your GPA or graduation at risk for a job. 
+
+On salary - you can say something like, “I know Acme Corp. will make a fair offer. I’m comfortable with the posted range and am interested in focusing on my fit for the role.” Obviously in your own words. That will disarm most interviewers. If they press from there (which they almost never will) I’d have a general idea ready like “I’d be happy with High 60’s” or whatever is comfortable for you. If they don’t bring it up, I wouldn’t either. Especially not in a first screening. 
+
+On the interview steps - yes absolutely! Something like, “what will the process look like from here” is a great way to say it. 
+
+Remember, the interviewer is just a person with a job to do. The initial screen is more about making sure you check the boxes- so read the job ahead again, know your answers, have examples, and you’ll be fine. 
+
+GOOD LUCK YOU’VE GOT THIS! 
+
+[Read Jay's reply on Reddit](https://www.reddit.com/r/interviews/comments/1ynjqtl/first_full_time_job_hr_screening_tomorrow_how/19uag9gzqfsu9/)
+
+[Read the original post and full discussion](https://www.reddit.com/r/interviews/comments/1ynjqtl/first_full_time_job_hr_screening_tomorrow_how/)`
+  },
 ];
