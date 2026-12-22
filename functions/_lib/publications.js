@@ -264,4 +264,21 @@ GOOD LUCK YOU’VE GOT THIS!
 
 [Read the original post and full discussion](https://www.reddit.com/r/interviews/comments/1ynjqtl/first_full_time_job_hr_screening_tomorrow_how/)`
   },
+  {
+    slug: 'ai-contrarian-recruiter-takes-19ub3obljphab',
+    title: 'Some takes from an alleged recruiter when it comes to interviewing',
+    audience: 'candidates',
+    author: 'jay',
+    published_at: '2026-12-22',
+    meta_description: 'Jay says the alleged recruiter\'s interview tips read like an AI prompt for a contrarian recruiter take: a few real topics, plausible to someone new to recruiting, but utter bullshit.',
+    body: `Context: Someone on r/recruitinghell shared a screenshot of generic numbered interview tips from an alleged recruiter, saying it adds more fuel to the recruiting hellfire.
+
+Jay's reply in r/recruitinghell
+
+That response/post is what I would expect from an AI prompt asking for a contrarian recruiter take- there’s a few real topics in there and it almost sounds plausible if you haven’t been a recruiter for long. Utter bullshit though.
+
+[Read Jay's reply on Reddit](https://www.reddit.com/r/recruitinghell/comments/1yns6uo/some_takes_from_an_alleged_recruiter_when_it/19ub3obljphab/)
+
+[Read the original post and full discussion](https://www.reddit.com/r/recruitinghell/comments/1yns6uo/some_takes_from_an_alleged_recruiter_when_it/)`
+  },
 ];
