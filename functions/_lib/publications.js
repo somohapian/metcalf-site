@@ -281,4 +281,23 @@ That response/post is what I would expect from an AI prompt asking for a contrar
 
 [Read the original post and full discussion](https://www.reddit.com/r/recruitinghell/comments/1yns6uo/some_takes_from_an_alleged_recruiter_when_it/)`
   },
+  {
+    slug: 'low-barrier-starting-recruiting-agency-19ubksjpwxaw1',
+    title: 'Thinking of starting an recruitment agency',
+    audience: 'recruiters',
+    author: 'jay',
+    published_at: '2026-12-23',
+    meta_description: 'Jay says part of why so many people try to start recruiting agencies is that the barrier to entry is low compared with businesses like insurance or real estate that require a license or classes.',
+    body: `Context: In a thread on r/RecruitmentAgencies from someone thinking of starting a recruiting agency, another commenter asked why these posts show up every day and whether a social media algorithm is pushing people to launch agencies.
+
+Jay's reply in r/RecruitmentAgencies
+
+I think part of is that the barrier to entry is low vs other similar 'job type' businesses people can open. Think insurance, Real Estate, etc where there is a license and/or classes you have to take to be in business. Recruiting has none of that in most places in the US. 
+
+Some people genuinely have a good shot (experience, clients, etc) walking into their own firm. Others don't. 
+
+[Read Jay's reply on Reddit](https://www.reddit.com/r/RecruitmentAgencies/comments/1ynynwd/thinking_of_starting_an_recruitment_agency/19ubksjpwxaw1/)
+
+[Read the original post and full discussion](https://www.reddit.com/r/RecruitmentAgencies/comments/1ynynwd/thinking_of_starting_an_recruitment_agency/)`
+  },
 ];
